@@ -49,7 +49,7 @@ def _to_float_args(
     return float_args, float_kwargs
 
 
-def _apply_to_timedelta_seconds(td: timedelta, func: Callable[..., Any], *args: Any) -> timedelta:
+def _apply_to_timedelta_seconds(td: timedelta, func: Callable[..., Any], *args: int) -> timedelta:
     """Apply function to timedelta by converting to seconds and back"""
     seconds = Decimal(str(td.total_seconds()))
     result_seconds = func(seconds, *args)
