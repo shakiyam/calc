@@ -1,4 +1,6 @@
+# TODO: Restore highestUserWastedPercent to 0.25 once base image includes libssl3t64 >= 3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709)
+# Temporarily raised from 0.25 to 0.45 because the OpenSSL upgrade wastes ~18 MB (~26 MB in total)
 rules:
   lowestEfficiency: 0.9
   highestWastedBytes: disabled
-  highestUserWastedPercent: 0.25
+  highestUserWastedPercent: 0.45
