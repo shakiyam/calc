@@ -29,7 +29,6 @@ $CONTAINER_ENGINE container run \
   "${ENGINE_OPTS[@]}" \
   -i \
   $TTY_FLAGS \
-  -v "$SCRIPT_DIR"/.mypy_cache:/opt/calc/.mypy_cache \
   -v "$SCRIPT_DIR"/pyproject.toml:/opt/calc/pyproject.toml:ro \
   -v "$SCRIPT_DIR"/src/calc:/opt/calc/src/calc:ro \
   -v "$SCRIPT_DIR"/tests:/opt/calc/tests:ro \

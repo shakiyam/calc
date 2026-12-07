@@ -42,7 +42,7 @@ When adding or changing output formats, emit only text the input grammar in
 
 ## Code Style
 
-- **Python**: 3.11+ with type hints required (mypy strict mode)
+- **Python**: 3.11+ with type hints required (annotations enforced by Ruff, types checked with ty)
 - **Line Length**: 100 characters
 - **Linting (ruff)**: A, ANN, B, C4, E, W, ERA, F, I, N, PT, Q, S, SIM, UP
 
@@ -53,10 +53,10 @@ make all         # Run all checks (see `make help` for what it includes)
 make test        # Run tests
 make format      # Run all formatting
 make lint        # Run all linting
-make mypy        # Type check
+make ty          # Type check
 make help        # Show all available targets
 ./calc           # Run calculator (interactive)
-./calc_dev <cmd> # Run a command (e.g. pytest, mypy) in the dev image against the working tree
+./calc_dev <cmd> # Run a command (e.g. pytest, ty) in the dev image against the working tree
 ```
 
 When `make trivy` reports vulnerabilities whose fixed versions the distribution already ships, run `NO_CACHE=1 make trivy` to rebuild the cached layers that still hold the old packages.

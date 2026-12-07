@@ -24,10 +24,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "mypy",
     "pip-licenses",
     "ptpython",
     "pytest",
+    "ty",
 ]
 
 [project.urls]
@@ -43,13 +43,6 @@ packages = ["calc"]
 
 [tool.setuptools.package-data]
 calc = ["py.typed"]
-
-[tool.mypy]
-python_version = "3.11"
-strict = true
-warn_return_any = true
-warn_unused_configs = true
-disallow_untyped_defs = true
 
 [tool.pytest]
 addopts = ["-p", "no:cacheprovider", "-ra"]
@@ -88,6 +81,13 @@ ignore = [
 "tests/**/*.py" = [
     "S101",  # Use of assert in tests is expected
 ]
+
+# Raised from the default "ignore": the first two keep checks that mypy's strict mode made,
+# and possibly-unresolved-reference catches names that may be unbound at runtime
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "error"
 
 [tool.uv]
 exclude-newer = "3 days"
