@@ -1,4 +1,8 @@
 FROM python:3.15-slim-trixie
+# Upgrade Debian packages so security fixes land before the base image is rebuilt with them
+RUN apt-get update \
+  && apt-get -y upgrade \
+  && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/calc
 # Sync into the system Python so the image keeps calc on the default PATH without a venv
 ENV UV_PROJECT_ENVIRONMENT=/usr/local
@@ -13,7 +17,10 @@ COPY src ./src
 RUN --mount=from=ghcr.io/astral-sh/uv:0.13,source=/uv,target=/bin/uv \
   uv sync --locked --no-cache --no-editable
 ARG SOURCE_COMMIT
-LABEL org.opencontainers.image.revision=$SOURCE_COMMIT
+# Only CI passes BUILD_DATE; local builds leave it empty so an unchanged build keeps its image ID
+ARG BUILD_DATE
+LABEL org.opencontainers.image.revision=$SOURCE_COMMIT \
+  org.opencontainers.image.created=$BUILD_DATE
 # nobody:nogroup
 USER 65534:65534
 ENTRYPOINT ["calc"]
