@@ -12,14 +12,7 @@ Python-based command-line calculator with secure expression evaluation using AST
 3. `src/calc/__main__.py`: Format output (thousands separators, time formatting per the
    `as` directive or the session default set by the `format` command)
 
-**Security Model**: The evaluator uses a whitelist approach:
-
-- `_ALLOWED_BINARY_OPERATORS`: Only basic math operators (+, -, *, /, %, **);
-  unary +/- are handled separately in `_eval_node`
-- `_ALLOWED_FUNCTIONS`: Math, rounding, and aggregate functions, timedelta
-- `_ALLOWED_CONSTANTS`: Just pi and e
-
-Never add functions that could execute arbitrary code or access the filesystem.
+**Security Model**: The evaluator permits only what the `_ALLOWED_*` tables in `evaluator.py` list. Never add functions that could execute arbitrary code or access the filesystem.
 
 **Round-trip Invariant**: History reuse (`?`) substitutes the formatted output string
 into the next expression, so every time output format must re-parse as valid input.
