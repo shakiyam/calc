@@ -1,18 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Key Features
-
-- Comment support (`#`)
-- Operator aliases (`＋`, `－`, `×`, `x`, `X`, `÷`, `^`)
-- Time calculations with English/Japanese natural language support
-- Time output formats (`as <format>` directive, `format` session command)
-- Interactive shell with history (`?` for previous result)
-- Number formatting with thousands separators
-- Unit handling (non-time units like `個`, `円`, `kg` are ignored)
-- Help command (`help`)
-
 ## Architecture
 
 Python-based command-line calculator with secure expression evaluation using AST (Abstract Syntax Tree) parsing.
@@ -40,24 +27,11 @@ When adding or changing output formats, emit only text the input grammar in
 `time_utils.py` accepts (e.g. unit formats keep the unit word: `90 min`, never a bare
 `90`), and extend the input patterns if a new output shape needs them.
 
-## Code Style
-
-- **Python**: 3.11+ with type hints required (annotations enforced by Ruff, types checked with ty)
-- **Line Length**: 100 characters
-- **Linting (ruff)**: A, ANN, B, C4, E, W, ERA, F, I, N, PT, Q, S, SIM, UP
-
 ## Common Development Commands
 
-```bash
-make all         # Run all checks (see `make help` for what it includes)
-make test        # Run tests
-make format      # Run all formatting
-make lint        # Run all linting
-make ty          # Type check
-make help        # Show all available targets
-./calc           # Run calculator (interactive)
-./calc_dev <cmd> # Run a command (e.g. pytest, ty) in the dev image against the working tree
-```
+Run `make help` to list all targets.
+
+Run `./calc_dev <cmd>` to run a command (e.g. `pytest`, `ty`) in the dev image against the working tree.
 
 When `make trivy` reports vulnerabilities whose fixed versions the distribution already ships, run `NO_CACHE=1 make trivy` to rebuild the cached layers that still hold the old packages.
 
