@@ -115,6 +115,16 @@ def test_time_operations() -> None:
     assert success and value == "00:00:01"
 
 
+def test_time_ratio() -> None:
+    """Dividing two durations gives a plain number with normal decimal precision"""
+    assert calculate("1h / 30min", LAST_RESULT) == (True, "2", "")
+    assert calculate("1h / 30min + 1", LAST_RESULT) == (True, "3", "")
+    one_third_plus_one = "1.333333333333333333333333333"
+    assert calculate("1s / 3s + 1", LAST_RESULT) == (True, one_third_plus_one, "")
+    assert calculate("1h / 0s", LAST_RESULT) == (False, LAST_RESULT, "Division by zero")
+    assert calculate("0s / 0s", LAST_RESULT) == (False, LAST_RESULT, "Division by zero")
+
+
 def test_time_with_thousands_separator() -> None:
     """Test time units with thousands separator in numbers"""
     success, value, error = calculate("1,234s", LAST_RESULT)

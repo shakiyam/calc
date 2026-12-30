@@ -129,6 +129,7 @@ separator, so include a space after each argument comma to disambiguate:
 01:00:00 - 30s              → 00:59:30
 00:30:00 * 2                → 01:00:00
 02:00:00 / 2                → 01:00:00
+1h / 30min                  → 2
 1h + 30min                  → 01:30:00
 30min - 5s                  → 00:29:55
 1時間 + 30分                → 01:30:00
