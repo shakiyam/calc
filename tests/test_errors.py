@@ -77,6 +77,11 @@ def test_negative_base_power_errors() -> None:
     assert calculate("(-8) ** 2.0", LAST_RESULT) == (True, "64", "")
 
 
+def test_result_beyond_decimal_range_error() -> None:
+    """A result beyond the Decimal range is reported as too large"""
+    assert calculate("10 ** 9999999", LAST_RESULT) == (False, LAST_RESULT, "Number too large")
+
+
 def test_function_argument_errors() -> None:
     """Test function argument error handling"""
     success, value, error = calculate("min()", LAST_RESULT)

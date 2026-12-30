@@ -4,7 +4,7 @@ import re
 import sys
 from collections.abc import Iterator
 from datetime import timedelta
-from decimal import Decimal
+from decimal import Decimal, Overflow
 
 from prompt_toolkit import PromptSession
 
@@ -187,7 +187,8 @@ def calculate(
         return (False, last_result, str(e))
     except ZeroDivisionError:
         return (False, last_result, "Division by zero")
-    except OverflowError:
+    except (OverflowError, Overflow):
+        # decimal.Overflow does not inherit from the built-in OverflowError
         return (False, last_result, "Number too large")
     except SyntaxError:
         return (False, last_result, "Invalid syntax")
