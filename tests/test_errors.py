@@ -57,6 +57,26 @@ def test_zero_divisor_errors() -> None:
     assert calculate("1h % 0s", LAST_RESULT) == division_by_zero
 
 
+def test_zero_to_a_negative_power_errors() -> None:
+    """Zero to a negative power reports division by zero for integer and fractional exponents"""
+    division_by_zero = (False, LAST_RESULT, "Division by zero")
+    assert calculate("0 ** -1", LAST_RESULT) == division_by_zero
+    assert calculate("0 ** -0.5", LAST_RESULT) == division_by_zero
+
+
+def test_negative_base_power_errors() -> None:
+    """A negative base is rejected with a clear message only when the exponent is fractional"""
+    no_real_result = (
+        False,
+        LAST_RESULT,
+        "A negative number to a fractional power has no real result",
+    )
+    assert calculate("(-8) ** 0.5", LAST_RESULT) == no_real_result
+    assert calculate("(-8) ** -0.5", LAST_RESULT) == no_real_result
+    assert calculate("(-8) ** 3", LAST_RESULT) == (True, "-512", "")
+    assert calculate("(-8) ** 2.0", LAST_RESULT) == (True, "64", "")
+
+
 def test_function_argument_errors() -> None:
     """Test function argument error handling"""
     success, value, error = calculate("min()", LAST_RESULT)
