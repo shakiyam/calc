@@ -121,8 +121,6 @@ def test_time_ratio() -> None:
     assert calculate("1h / 30min + 1", LAST_RESULT) == (True, "3", "")
     one_third_plus_one = "1.333333333333333333333333333"
     assert calculate("1s / 3s + 1", LAST_RESULT) == (True, one_third_plus_one, "")
-    assert calculate("1h / 0s", LAST_RESULT) == (False, LAST_RESULT, "Division by zero")
-    assert calculate("0s / 0s", LAST_RESULT) == (False, LAST_RESULT, "Division by zero")
 
 
 def test_time_with_thousands_separator() -> None:

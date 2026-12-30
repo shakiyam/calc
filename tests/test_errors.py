@@ -36,14 +36,25 @@ def test_security_errors() -> None:
 
 def test_runtime_errors() -> None:
     """Test runtime error handling"""
-    success, value, error = calculate("1 / 0", LAST_RESULT)
-    assert not success and value == LAST_RESULT and error == "Division by zero"
     success, value, error = calculate("sqrt(-1)", LAST_RESULT)
     assert (
         not success
         and value == LAST_RESULT
         and ("math domain error" in error or "expected a nonnegative input" in error)
     )
+
+
+def test_zero_divisor_errors() -> None:
+    """Dividing by zero reports the same error for every dividend, operator, and type"""
+    division_by_zero = (False, LAST_RESULT, "Division by zero")
+    assert calculate("1 / 0", LAST_RESULT) == division_by_zero
+    assert calculate("0 / 0", LAST_RESULT) == division_by_zero
+    assert calculate("5 % 0", LAST_RESULT) == division_by_zero
+    assert calculate("0 % 0", LAST_RESULT) == division_by_zero
+    assert calculate("1h / 0", LAST_RESULT) == division_by_zero
+    assert calculate("1h / 0s", LAST_RESULT) == division_by_zero
+    assert calculate("0s / 0s", LAST_RESULT) == division_by_zero
+    assert calculate("1h % 0s", LAST_RESULT) == division_by_zero
 
 
 def test_function_argument_errors() -> None:

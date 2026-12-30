@@ -199,11 +199,12 @@ def _eval_binop(
         right_type = type(right).__name__
         raise TypeError(f"Unsupported operation '{op_name}' between {left_type} and {right_type}")
 
+    if operator_type in (ast.Div, ast.Mod) and not right:
+        # Decimal raises InvalidOperation, not ZeroDivisionError, for 0 / 0 and x % 0
+        raise ZeroDivisionError
+
     if operator_type is ast.Div and isinstance(left, timedelta) and isinstance(right, timedelta):
         # Native timedelta division returns a float, but ratios must be Decimal like other numbers
-        if not right:
-            # Decimal raises InvalidOperation, not ZeroDivisionError, for 0 / 0
-            raise ZeroDivisionError
         return to_scalar(left, "sec") / to_scalar(right, "sec")
 
     operator_func = _ALLOWED_BINARY_OPERATORS[operator_type]
