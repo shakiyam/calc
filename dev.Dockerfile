@@ -7,8 +7,9 @@ RUN --mount=from=ghcr.io/astral-sh/uv:0.14,source=/uv,target=/bin/uv \
   uv sync --locked --no-cache --no-install-project --extra dev
 COPY src ./src
 COPY tests ./tests
+# Keep the install editable, unlike in Dockerfile, so that calc_dev runs the mounted src/calc instead of a copy in the image
 RUN --mount=from=ghcr.io/astral-sh/uv:0.14,source=/uv,target=/bin/uv \
-  uv sync --locked --no-cache --no-editable --extra dev
+  uv sync --locked --no-cache --extra dev
 ARG SOURCE_COMMIT
 LABEL org.opencontainers.image.revision=$SOURCE_COMMIT
 CMD ["/bin/bash"]
