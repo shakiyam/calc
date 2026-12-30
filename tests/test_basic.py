@@ -21,6 +21,14 @@ def test_basic_operators() -> None:
     assert success and value == "15"
 
 
+def test_zero_to_the_power_of_zero() -> None:
+    """Zero to the power of zero is 1 for every way to write the zeros and the operator"""
+    assert calculate("0 ** 0", LAST_RESULT) == (True, "1", "")
+    assert calculate("0.0 ** 0", LAST_RESULT) == (True, "1", "")
+    assert calculate("0 ^ 0", LAST_RESULT) == (True, "1", "")
+    assert calculate("(1-1) ** (2-2)", LAST_RESULT) == (True, "1", "")
+
+
 def test_operator_aliases() -> None:
     """Test operator aliases"""
     success, value, error = calculate("10 ＋ 5", LAST_RESULT)

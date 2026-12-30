@@ -203,6 +203,10 @@ def _eval_binop(
         # Decimal raises InvalidOperation, not ZeroDivisionError, for 0 / 0 and x % 0
         raise ZeroDivisionError
 
+    if operator_type is ast.Pow and isinstance(left, Decimal) and not left and not right:
+        # Decimal raises InvalidOperation for 0 ** 0, but int and float return 1
+        return Decimal(1)
+
     if operator_type is ast.Div and isinstance(left, timedelta) and isinstance(right, timedelta):
         # Native timedelta division returns a float, but ratios must be Decimal like other numbers
         return to_scalar(left, "sec") / to_scalar(right, "sec")
